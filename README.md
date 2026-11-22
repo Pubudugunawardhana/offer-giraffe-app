@@ -1,56 +1,76 @@
-# Welcome to your Expo app 👋
+# 🦒 Offer Giraffe — mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The iOS and Android app for [Offer Giraffe](https://offergiraffe.vercel.app). It shows every food, supermarket and bank card deal in Sri Lanka in one place.
 
-## Get started
+It uses the **same Supabase backend** as the website, so:
+- New deals from the scraper show up in the app automatically.
+- Your account, saved deals and "My cards" are shared between the website and the app.
 
-1. Install dependencies
+Built with **Expo SDK 58** (React Native, Expo Router, TypeScript).
 
+## Screens
+
+| Tab / screen | What it does |
+|---|---|
+| **Home** | Search, restaurant and supermarket tiles, popular bank offers, latest restaurant deals |
+| **Stores** | Keells, Cargills, Lanka Sathosa and Glomark, plus the biggest discounts today |
+| **Banks** | Every bank card offer, filtered by bank, credit or debit, or "Only my cards" |
+| **Saved** | Deals you saved with the heart button (needs an account) |
+| **Account** | Log in or out, your name, **My cards**, English or සිංහල |
+| Brand page | All of one brand's deals, with aisle chips (supermarkets), sort options and card filters |
+| Deal page | Full details, valid cards, promo code (tap to copy), terms, Save, Share, and **Get it on…** (official site) |
+
+## Run it on your phone
+
+1. Install **Expo Go** from the App Store or Google Play.
+2. In this folder:
    ```bash
    npm install
+   npm start
    ```
+3. Scan the QR code with the iPhone Camera app or the Expo Go app (Android). Your phone and laptop must be on the same Wi-Fi network. If they aren't, run `npx expo start --tunnel`.
 
-2. Start the app
+You can also run `npm run web` to try it in a browser.
 
-   ```bash
-   npx expo start
-   ```
+## Configuration
 
-In the output, you'll find options to open the app in a
+`.env.local` (git-ignored) holds the **public** values only:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+EXPO_PUBLIC_SUPABASE_URL=https://<project>.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…
+EXPO_PUBLIC_SITE_URL=https://offergiraffe.vercel.app
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Never put the Supabase service/secret key in the app. Anything in an app can be read by its users. Row level security protects the data.
 
-### Other setup steps
+## How it fits together
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+src/
+  app/            screens (Expo Router): (tabs)/, brand/[slug], deal/[id], login
+  components/     DealCard, DealGrid, BrandTile, Freshness, ui (Chip, SearchBar, Button…)
+  lib/            supabase client, feed (live_offers), store (account, saved, cards), format, t (EN/සිං text)
+  shared/         copied from the website's src/lib: types, catalog, filters, categories, i18n
+```
 
-## Learn more
+- Offers come from the `live_offers` view, read in pages of 1000, the same way as the website's `getFeedData`. Pull down on any list to refresh.
+- Saved deals live in `user_bookmarks`, and My cards live in `profiles.my_cards`.
+- Plain-http images (Lanka Sathosa) and hosts that refuse hotlinking (Pizza Hut, Domino's, the banks' S3 bucket) go through the website's `/_next/image` proxy.
+- If the website's `src/lib/{types,catalog,filters,categories,i18n,diningCategories}.ts` change, copy them into `src/shared/` again.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Checks
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run typecheck
+npm run lint
+```
 
-## Join the community
+## Next steps
 
-Join our community of developers creating universal apps.
+- **Push notifications** for new deals. This needs a development build (`eas build --profile development`), because Expo Go no longer supports remote push.
+- **Store release** with EAS Build and Submit. Apple Developer costs $99 a year; Google Play costs $25 once.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## License
+
+MIT © 2026 Pubudu Gunawardhana
