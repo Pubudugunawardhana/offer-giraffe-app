@@ -82,7 +82,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         // Supabase queries only run when awaited / then-ed.
         const query = on ? supabase.from('user_bookmarks').upsert(row) : supabase.from('user_bookmarks').delete().match(row);
         query.then(({ error }) => {
-          if (error) console.warn('save failed:', error.message);
+          if (!error) return;
+          console.warn('save failed:', error.message);
+          // Undo, so the heart shows what is really saved.
+          setSaved((cur) => {
+            const back = new Set(cur);
+            if (on) back.delete(offerId);
+            else back.add(offerId);
+            return back;
+          });
         });
         return next;
       });
@@ -100,7 +108,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
           .update({ my_cards: next })
           .eq('id', user.id)
           .then(({ error }) => {
-            if (error) console.warn('cards not saved:', error.message);
+            if (!error) return;
+            console.warn('cards not saved:', error.message);
+            setMyCards(prev); // undo
           });
         return next;
       });

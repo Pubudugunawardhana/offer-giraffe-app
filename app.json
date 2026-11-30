@@ -20,7 +20,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "lk.offergiraffe.app"
+      "package": "lk.offergiraffe.app",
+      "versionCode": 1
     },
     "web": {
       "output": "single",
@@ -36,7 +37,8 @@
           "imageWidth": 160
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -2,6 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
 
+import { useFeed } from '@/lib/feed';
+import { useStore } from '@/lib/store';
+import { t } from '@/lib/t';
 import { radius, space, useColors } from '@/theme';
 
 export function Chip({ label, on, onPress, color }: { label: string; on?: boolean; onPress: () => void; color?: string }) {
@@ -100,6 +103,18 @@ export function EmptyState({ icon = 'sad-outline', text, children }: { icon?: ke
       <Text style={[styles.emptyText, { color: c.textSoft }]}>{text}</Text>
       {children}
     </View>
+  );
+}
+
+/** Deals couldn't load (offline, server down): the reason and a Retry button. */
+export function ErrorNotice() {
+  const { error, refresh, refreshing } = useFeed();
+  const { lang } = useStore();
+  if (!error) return null;
+  return (
+    <EmptyState icon="cloud-offline-outline" text={/server settings/.test(error) ? error : t('offline', lang)}>
+      <Button label={t('retry', lang)} icon="refresh" onPress={refresh} busy={refreshing} style={{ marginTop: space.sm, minWidth: 180 }} />
+    </EmptyState>
   );
 }
 

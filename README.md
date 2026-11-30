@@ -32,6 +32,35 @@ Built with **Expo SDK 58** (React Native, Expo Router, TypeScript).
 
 You can also run `npm run web` to try it in a browser.
 
+## Build the Android APK
+
+The APK is built in the cloud with [EAS Build](https://docs.expo.dev/build/introduction/). `eas.json` has two profiles:
+- `preview`: an **APK** you can share and install directly.
+- `production`: an AAB for Google Play.
+
+One-time setup:
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest init          # links the project to your Expo account
+# The public values from .env.local, for the cloud build (.env.local is not uploaded):
+npx eas-cli@latest env:create --environment preview --environment production --visibility plaintext --name EXPO_PUBLIC_SUPABASE_URL --value https://<project>.supabase.co
+npx eas-cli@latest env:create --environment preview --environment production --visibility plaintext --name EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY --value sb_publishable_…
+npx eas-cli@latest env:create --environment preview --environment production --visibility plaintext --name EXPO_PUBLIC_SITE_URL --value https://offergiraffe.vercel.app
+```
+
+Build:
+
+```bash
+npx eas-cli@latest build -p android --profile preview
+```
+
+After 10–20 minutes EAS prints a link and a QR code for the `.apk`. Open it on the phone and allow "Install unknown apps" when Android asks.
+
+For every new release, raise `version` and `android.versionCode` in `app.json`, or Android won't install it over the old one.
+
+If a build shows "This build has no server settings", the env variables above are missing.
+
 ## Configuration
 
 `.env.local` (git-ignored) holds the **public** values only:

@@ -7,7 +7,7 @@ import { BrandTile } from '@/components/BrandTile';
 import { DealCard } from '@/components/DealCard';
 import { DealGrid } from '@/components/DealGrid';
 import { Freshness } from '@/components/Freshness';
-import { EmptyState, Loading, SearchBar, SectionHeader } from '@/components/ui';
+import { EmptyState, ErrorNotice, Loading, SearchBar, SectionHeader } from '@/components/ui';
 import { useFeed } from '@/lib/feed';
 import { useStore } from '@/lib/store';
 import { t } from '@/lib/t';
@@ -59,7 +59,7 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      {error ? <EmptyState icon="cloud-offline-outline" text={t('loadError', lang)} /> : null}
+      {error ? <ErrorNotice /> : null}
 
       {searching ? (
         <SectionHeader title={`${results.length} ${t('dealsFound', lang)}`} />
@@ -106,6 +106,7 @@ export default function HomeScreen() {
       offers={searching ? results : latest}
       header={header}
       empty={searching ? <EmptyState icon="search" text={t('nothing', lang)} /> : undefined}
+      showError={false}
     />
   );
 }

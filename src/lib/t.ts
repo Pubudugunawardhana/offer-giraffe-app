@@ -40,6 +40,8 @@ const STRINGS = {
   savedOne: { en: 'Saved', si: 'සුරැකුණා' },
   notFound: { en: "This deal isn't available any more.", si: 'මෙම දීමනාව තවදුරටත් නැත.' },
   nothing: { en: 'No deals match.', si: 'ගැළපෙන දීමනා නැත.' },
+  retry: { en: 'Try again', si: 'නැවත උත්සාහ කරන්න' },
+  offline: { en: "Couldn't load deals. Check your internet connection.", si: 'දීමනා ලබාගත නොහැකි විය. අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කරන්න.' },
   loadError: { en: "Couldn't load deals. Pull down to try again.", si: 'දීමනා ලබාගත නොහැකි විය. නැවත උත්සාහයට පහළට අදින්න.' },
   savedEmpty: { en: 'Tap the heart on a deal to keep it here.', si: 'දීමනාවක හදවත ඔබා මෙහි තබාගන්න.' },
   loginToSave: { en: 'Log in to save deals and use them on the website too.', si: 'දීමනා සුරැකීමට ලොග් වන්න. වෙබ් අඩවියේත් ඒවා පෙනේ.' },
