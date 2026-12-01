@@ -61,6 +61,18 @@ const STRINGS = {
     en: 'Pick the cards you have. Bank offers can then show only the ones you can use.',
     si: 'ඔබ සතු කාඩ් තෝරන්න. එවිට ඔබට භාවිත කළ හැකි බැංකු දීමනා පමණක් පෙන්විය හැක.',
   },
+  alerts: { en: 'Card offer alerts', si: 'කාඩ් දීමනා දැනුම්දීම්' },
+  alertsHint: {
+    en: 'Get a notification when a new offer appears for the cards in My cards.',
+    si: 'මගේ කාඩ් වල අලුත් දීමනාවක් ආ විට දැනුම්දීමක් ලබාගන්න.',
+  },
+  alertsNeedCards: { en: 'Pick your cards above first.', si: 'මුලින් ඉහළින් ඔබේ කාඩ් තෝරන්න.' },
+  alertsNeedLogin: { en: 'Log in to get alerts for your cards.', si: 'ඔබේ කාඩ් වල දැනුම්දීම් සඳහා ලොග් වන්න.' },
+  alertsDenied: {
+    en: 'Notifications are blocked. Allow them for Offer Giraffe in your phone settings.',
+    si: 'දැනුම්දීම් අවහිර කර ඇත. දුරකථන සැකසුම් වලින් Offer Giraffe සඳහා ඉඩ දෙන්න.',
+  },
+  openSettings: { en: 'Open settings', si: 'සැකසුම් විවෘත කරන්න' },
   language: { en: 'Language', si: 'භාෂාව' },
   website: { en: 'Open the website', si: 'වෙබ් අඩවිය විවෘත කරන්න' },
   about: {

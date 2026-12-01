@@ -2,9 +2,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 import { Button, Chip } from '@/components/ui';
+import { pushSupported } from '@/lib/push';
 import { useStore } from '@/lib/store';
 import { SITE_URL } from '@/lib/supabase';
 import { t } from '@/lib/t';
@@ -13,12 +14,22 @@ import { radius, space, useColors } from '@/theme';
 
 export default function AccountScreen() {
   const c = useColors();
-  const { lang, setLang, user, myCards, toggleCard, updateName, signOut } = useStore();
+  const { lang, setLang, user, myCards, toggleCard, updateName, signOut, pushOn, setPush } = useStore();
   // What's typed, or the account's current name until they start typing.
   const [draft, setName] = useState<string | null>(null);
   const name = draft ?? user?.name ?? '';
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pushBusy, setPushBusy] = useState(false);
+  const [pushMsg, setPushMsg] = useState<string | null>(null);
+
+  const togglePush = async (on: boolean) => {
+    setPushBusy(true);
+    setPushMsg(null);
+    const err = await setPush(on);
+    setPushBusy(false);
+    if (err) setPushMsg(err === 'denied' ? t('alertsDenied', lang) : err);
+  };
 
   const saveName = async () => {
     setBusy(true);
@@ -89,6 +100,38 @@ export default function AccountScreen() {
           </View>
         ))}
       </View>
+
+      {pushSupported ? (
+        <>
+          <Text style={[styles.heading, { color: c.text }]}>{t('alerts', lang)}</Text>
+          <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
+            <View style={styles.row}>
+              <Ionicons name="notifications-outline" size={22} color={c.red} />
+              <Text style={[styles.text, { color: c.text, flex: 1 }]}>{t('alertsHint', lang)}</Text>
+              <Switch
+                value={pushOn}
+                disabled={pushBusy || !user || (!pushOn && !myCards.length)}
+                onValueChange={togglePush}
+                trackColor={{ true: c.red }}
+                accessibilityLabel={t('alerts', lang)}
+              />
+            </View>
+            {!user ? (
+              <Text style={[styles.small, { color: c.textSoft }]}>{t('alertsNeedLogin', lang)}</Text>
+            ) : !myCards.length ? (
+              <Text style={[styles.small, { color: c.textSoft }]}>{t('alertsNeedCards', lang)}</Text>
+            ) : null}
+            {pushMsg ? (
+              <>
+                <Text style={[styles.small, { color: c.red }]}>{pushMsg}</Text>
+                {pushMsg === t('alertsDenied', lang) ? (
+                  <Button label={t('openSettings', lang)} variant="secondary" onPress={() => void Linking.openSettings()} />
+                ) : null}
+              </>
+            ) : null}
+          </View>
+        </>
+      ) : null}
 
       <Text style={[styles.heading, { color: c.text }]}>{t('language', lang)}</Text>
       <View style={styles.row}>

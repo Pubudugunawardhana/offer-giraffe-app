@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
@@ -21,6 +21,13 @@ export default function BankOffersScreen() {
   const [bank, setBank] = useState<string | null>(null);
   const [card, setCard] = useState<CardFilter>('all');
   const [mine, setMine] = useState(false);
+  // Opened from a "new offers for your cards" alert: show only those cards.
+  const { mine: mineParam } = useLocalSearchParams<{ mine?: string }>();
+  const [seenParam, setSeenParam] = useState<string | undefined>();
+  if (mineParam !== seenParam) {
+    setSeenParam(mineParam);
+    if (mineParam === '1') setMine(true);
+  }
 
   const bankOffers = useMemo(() => offers.filter((o) => o.banks.length > 0), [offers]);
   const counts = useMemo(() => {

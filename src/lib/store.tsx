@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { Lang, MyCard } from '@/shared/types';
+import { disablePush, enablePush, pushEnabled } from './push';
 import { storage } from './storage';
 import { supabase } from './supabase';
 
@@ -17,6 +18,10 @@ type Store = {
   toggleCard: (card: MyCard) => void;
   updateName: (name: string) => Promise<string | null>;
   signOut: () => Promise<void>;
+  /** "Card offer alerts" are on for this phone. */
+  pushOn: boolean;
+  /** Turn alerts on/off. Resolves to an error message (or 'denied'), or null. */
+  setPush: (on: boolean) => Promise<string | null>;
 };
 
 const StoreContext = createContext<Store | null>(null);
@@ -36,6 +41,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [saved, setSaved] = useState<Set<string>>(new Set());
   const [myCards, setMyCards] = useState<MyCard[]>([]);
+  const [pushOn, setPushOn] = useState(pushEnabled);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
@@ -54,6 +60,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const fallback = (u.email ?? '').split('@')[0];
       setUser({ id: u.id, email: u.email ?? '', name: fallback });
       setAuthReady(true);
+      // Alerts were on: refresh this phone's token (tokens can change) without bothering the user.
+      if (pushEnabled()) void enablePush(u.id);
       const [{ data: marks }, { data: profile }] = await Promise.all([
         supabase.from('user_bookmarks').select('offer_id').eq('user_id', u.id),
         supabase.from('profiles').select('display_name, my_cards').eq('id', u.id).maybeSingle(),
@@ -128,13 +136,31 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [user],
   );
 
+  const setPush = useCallback(
+    async (on: boolean) => {
+      if (!on) {
+        await disablePush();
+        setPushOn(false);
+        return null;
+      }
+      if (!user) return 'Not signed in';
+      const err = await enablePush(user.id);
+      setPushOn(!err);
+      return err;
+    },
+    [user],
+  );
+
   const signOut = useCallback(async () => {
+    // Stop alerts for this phone first (needs the session to delete the token).
+    await disablePush();
+    setPushOn(false);
     await supabase.auth.signOut();
   }, []);
 
   const value = useMemo(
-    () => ({ lang, setLang, user, authReady, saved, toggleSave, myCards, toggleCard, updateName, signOut }),
-    [lang, setLang, user, authReady, saved, toggleSave, myCards, toggleCard, updateName, signOut],
+    () => ({ lang, setLang, user, authReady, saved, toggleSave, myCards, toggleCard, updateName, signOut, pushOn, setPush }),
+    [lang, setLang, user, authReady, saved, toggleSave, myCards, toggleCard, updateName, signOut, pushOn, setPush],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

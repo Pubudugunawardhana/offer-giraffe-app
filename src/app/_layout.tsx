@@ -3,12 +3,14 @@ import { StatusBar } from 'expo-status-bar';
 import { Pressable, Text, useColorScheme, View } from 'react-native';
 
 import { FeedProvider } from '@/lib/feed';
+import { useNotificationTaps } from '@/lib/push';
 import { AppProvider } from '@/lib/store';
 import { useColors } from '@/theme';
 
 export default function RootLayout() {
   const scheme = useColorScheme();
   const c = useColors();
+  useNotificationTaps();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const theme = { ...base, colors: { ...base.colors, background: c.bg, card: c.surface, text: c.text, border: c.border, primary: c.red } };
 
