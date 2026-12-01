@@ -14,7 +14,7 @@ Restaurant offers, supermarket discounts and bank card deals, updated every hour
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-FF9A1A)
 [![License: MIT](https://img.shields.io/badge/license-MIT-E3262F)](LICENSE)
 
-[🌐 Website](https://offergiraffe.vercel.app) · [📦 Build the APK](#-build-the-android-apk) · [🛠 Run locally](#-run-it-locally)
+[📥 Download for Android](https://offergiraffe.vercel.app/app) · [🌐 Website](https://offergiraffe.vercel.app) · [📦 Build the APK](#-build-the-android-apk) · [🛠 Run locally](#-run-it-locally)
 
 </div>
 
@@ -127,6 +127,18 @@ If an installed build says *"This build has no server settings"*, these variable
 
 > [!IMPORTANT]
 > For every new release, raise `version` and `android.versionCode` in `app.json`. Otherwise Android won't install the update over the old version.
+
+## 🚢 Releasing a new version
+
+Users download the app from **[offergiraffe.vercel.app/app](https://offergiraffe.vercel.app/app)**. That page links to the newest release in the public **[offer-giraffe-releases](https://github.com/Pubudugunawardhana/offer-giraffe-releases)** repo, so the website never needs to change.
+
+1. Raise `version` and `android.versionCode` in `app.json`, then commit.
+2. `npx eas-cli@latest build -p android --profile preview`, then download the `.apk` from the link it prints.
+3. Rename the file to **`offer-giraffe.apk`**. The name must stay the same, because the website's "latest" link depends on it. Then publish it:
+   ```bash
+   gh release create v1.1.0 offer-giraffe.apk -R Pubudugunawardhana/offer-giraffe-releases --title "Offer Giraffe 1.1.0" --notes "What's new…"
+   ```
+4. Tag the same commit here as well: `git tag v1.1.0 && git push origin v1.1.0`.
 
 ## 🗂 Project structure
 
