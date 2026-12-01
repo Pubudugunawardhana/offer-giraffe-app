@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "929670145766",
+    "project_id": "offer-giraffe",
+    "storage_bucket": "offer-giraffe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:929670145766:android:be691fa9860d329274fd27",
+        "android_client_info": {
+          "package_name": "lk.offergiraffe.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAAZ6D6BfGcGvxPSTcZxTH0FBdm-hOiKSY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
