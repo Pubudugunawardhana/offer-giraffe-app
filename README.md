@@ -12,7 +12,7 @@ Restaurant offers, supermarket discounts and bank card deals, updated every hour
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Supabase](https://img.shields.io/badge/Supabase-backend-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-FF9A1A)
-[![License: MIT](https://img.shields.io/badge/license-MIT-E3262F)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-E3262F)](LICENSE)
 
 [📥 Download for Android](https://offergiraffe.vercel.app/app) · [🌐 Website](https://offergiraffe.vercel.app) · [📦 Build the APK](#-build-the-android-apk) · [🛠 Run locally](#-run-it-locally)
 
@@ -174,4 +174,4 @@ npx expo-doctor
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 Pubudu Gunawardhana
+© 2026 Pubudu Gunawardhana. All rights reserved. See [LICENSE](LICENSE).
